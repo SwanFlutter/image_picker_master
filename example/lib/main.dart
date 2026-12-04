@@ -1,7 +1,6 @@
 // example/lib/main.dart
 // ignore_for_file: use_build_context_synchronously
 
-
 import 'package:image_picker_master/image_picker_master.dart';
 import 'package:material_ui/material_ui.dart';
 

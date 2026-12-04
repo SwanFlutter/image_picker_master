@@ -21,11 +21,11 @@ void main() {
 
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
-      if (methodCall.method == 'clearTemporaryFiles') {
-        return null;
-      }
-      return null;
-    });
+          if (methodCall.method == 'clearTemporaryFiles') {
+            return null;
+          }
+          return null;
+        });
 
     await plugin.clearTemporaryFiles();
 

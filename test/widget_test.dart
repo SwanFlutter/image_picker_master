@@ -7,7 +7,8 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 /// Captures the [FilePickerOptions] that Dart hands to the platform layer, so
 /// the multi-select and document filters can be asserted without a device.
-class _RecordingPlatform with MockPlatformInterfaceMixin
+class _RecordingPlatform
+    with MockPlatformInterfaceMixin
     implements ImagePickerMasterPlatform {
   FilePickerOptions? lastOptions;
 
@@ -25,8 +26,7 @@ class _RecordingPlatform with MockPlatformInterfaceMixin
     required bool allowCompression,
     required int compressionQuality,
     required bool withData,
-  }) async =>
-      null;
+  }) async => null;
 
   @override
   Future<void> clearTemporaryFiles() async {}
@@ -35,8 +35,7 @@ class _RecordingPlatform with MockPlatformInterfaceMixin
   Future<String?> resizeImageForCropper({
     required String path,
     int maxSize = 1024,
-  }) async =>
-      path;
+  }) async => path;
 
   @override
   Future<String?> cropImageNative({
@@ -51,8 +50,7 @@ class _RecordingPlatform with MockPlatformInterfaceMixin
     int quality = 85,
     String format = 'jpeg',
     int maxSize = 1200,
-  }) async =>
-      null;
+  }) async => null;
 }
 
 void main() {
@@ -149,10 +147,12 @@ void main() {
 
       expect(platform.lastOptions!.type, FileType.document);
       expect(platform.lastOptions!.allowMultiple, true);
-      expect(
-        platform.lastOptions!.allowedExtensions,
-        ['pdf', 'doc', 'docx', 'txt'],
-      );
+      expect(platform.lastOptions!.allowedExtensions, [
+        'pdf',
+        'doc',
+        'docx',
+        'txt',
+      ]);
     });
 
     test('pickDocuments keeps withData off unless requested', () async {

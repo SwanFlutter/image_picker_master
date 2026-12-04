@@ -13,9 +13,9 @@ class PigeonImagePickerMaster extends ImagePickerMasterPlatform {
   PigeonImagePickerMaster({
     @visibleForTesting ImagePickerMasterPluginApi? api,
     @visibleForTesting MethodChannel? methodChannel,
-  })  : _hostApi = api ?? ImagePickerMasterPluginApi(),
-        _methodChannel =
-            methodChannel ?? const MethodChannel('image_picker_master');
+  }) : _hostApi = api ?? ImagePickerMasterPluginApi(),
+       _methodChannel =
+           methodChannel ?? const MethodChannel('image_picker_master');
 
   final ImagePickerMasterPluginApi _hostApi;
   final MethodChannel _methodChannel;
@@ -53,12 +53,14 @@ class PigeonImagePickerMaster extends ImagePickerMasterPlatform {
     required bool withData,
   }) async {
     try {
-      final result = await _methodChannel
-          .invokeMethod<Map<dynamic, dynamic>>('capturePhoto', {
-        'allowCompression': allowCompression,
-        'compressionQuality': compressionQuality,
-        'withData': withData,
-      });
+      final result = await _methodChannel.invokeMethod<Map<dynamic, dynamic>>(
+        'capturePhoto',
+        {
+          'allowCompression': allowCompression,
+          'compressionQuality': compressionQuality,
+          'withData': withData,
+        },
+      );
 
       if (result == null) return null;
 
